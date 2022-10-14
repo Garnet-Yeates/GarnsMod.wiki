@@ -281,8 +281,7 @@ Much more readable, in my opinion.
 
 # How to use LootExtensions
 ## Loot Predicates
-A `LootPredicate<R>` is a generic delegate that is called on `IItemDropRule` implementations in the context of the recursive find/removal methods. The parameter of the function is a rule of type `R` and the function should return true or false. `LootPredicates` are executed on all rules that the recursive find/remove methods touch. Returning true in a predicate in the context of a recursive removal method means that rule will be removed. Returning true in the context of a recursive find method will add that rule to the list of found rules. More explanations on recursive removing/finding methods below.
-
+A `LootPredicate<R>` is a generic delegate that is called on `IItemDropRule` instances in the context of the recursive find/removal methods. The parameter of a `LootPredicates<R>` will be an `IItemDropRule` of type `R`. `LootPredicates` are called on all rules of type `R` that the recursive find/remove methods touch. `Your LootPredicate<R> should return true on instances of `R` that match a supplied set of conditions. 
 ```cs
 static bool FindSkull(CommonDrop cd)
 {
@@ -302,14 +301,8 @@ public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
     // Plug into a recursive method 
     itemLoot.FindRuleWhere<CommonDrop>(findSkullDrop);
 
-    // These above examples are just to understand that LootPredicates are delegates and can be treated as variables
-    // Normally we use shorthand lambda expressions and we inline them in the recursive methods, like below:
-
-    // In this case, it is inferred that the 'cd' parameter is a CommonDrop (since the method has <CommonDrop>)
+    // Normally we use shorthand lambda expressions and we inline them in the recursive methods:
     itemLoot.FindRuleWhere<CommonDrop>(cd => cd.itemId == ItemID.Skull);
-
-    // In this case, it is inferred that 'ofo' parameter is a OneFromOptionsDropRule (method has <OneFromOptionsDropRule>)
-    itemLoot.FindRuleWhere<OneFromOptionsDropRule>(ofo => ofo.ContainsOption(ItemID.Frostbrand));
 }
 ```
 
