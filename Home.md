@@ -323,7 +323,7 @@ public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
     LootExtensions.LootPredicate<CommonDrop> findChainedCommon = rule => rule.HasParentRule() && rule.IsChained();
 
     // Any OneFromOptionsDropRule containing ItemID.Frostbrand in its itemIds array will be found
-    LootExtensions.LootPredicate<OneFromOptionsDropRule> findFrostbrand = rule => rule.ContainsOption(ItemID.Frostbrand);
+    LootExtensions.LootPredicate<OneFromOptionsDropRule> findFrostbrand = r => r.ContainsOption(ItemID.Frostbrand);
 
     // Any OneFromOptionsDropRule will be found
     LootExtensions.LootPredicate<OneFromOptionsDropRule> findOptions = rule => true;
