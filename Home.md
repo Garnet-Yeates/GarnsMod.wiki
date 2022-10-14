@@ -290,7 +290,7 @@ static bool FindSkull(CommonDrop cd)
 
 public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
 {
-    LootExtensions.LootPredicate<CommonDrop> findSkullDrop;
+    LootPredicate<CommonDrop> findSkullDrop;
 
     // Use an existing method
     findSkullDrop = FindSkull;
@@ -311,22 +311,22 @@ public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
 public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
 {
     // Any rule that isn't a root (top-level) rule will be found
-    LootExtensions.LootPredicate<IItemDropRule> findRuleWithParent = rule => rule.HasParentRule();
+    LootPredicate<IItemDropRule> findRuleWithParent = rule => rule.HasParentRule();
 
     // Any CommonDrop that isn't a root (top-level) rule will be found
-    LootExtensions.LootPredicate<CommonDrop> findCommonDropWithParent = rule => rule.HasParentRule();
+    LootPredicate<CommonDrop> findCommonDropWithParent = rule => rule.HasParentRule();
 
     // Any non top-level, nested CommonDrop will be found
-    LootExtensions.LootPredicate<CommonDrop> findNestedCommon = rule => rule.HasParentRule() && rule.IsNested();
+    LootPredicate<CommonDrop> findNestedCommon = rule => rule.HasParentRule() && rule.IsNested();
 
     // Any non top-level, chained CommonDrop will be found
-    LootExtensions.LootPredicate<CommonDrop> findChainedCommon = rule => rule.HasParentRule() && rule.IsChained();
+    LootPredicate<CommonDrop> findChainedCommon = rule => rule.HasParentRule() && rule.IsChained();
 
     // Any OneFromOptionsDropRule containing ItemID.Frostbrand in its itemIds array will be found
-    LootExtensions.LootPredicate<OneFromOptionsDropRule> findFrostbrand = r => r.ContainsOption(ItemID.Frostbrand);
+    LootPredicate<OneFromOptionsDropRule> findFrostbrand = r => r.ContainsOption(ItemID.Frostbrand);
 
     // Any OneFromOptionsDropRule will be found
-    LootExtensions.LootPredicate<OneFromOptionsDropRule> findOptions = rule => true;
+    LootPredicate<OneFromOptionsDropRule> findOptions = rule => true;
     
     // Then plug these into RecursiveRemove or RecursiveFind methods, such as RemoveRule / HasRule, etc
 }
