@@ -333,9 +333,10 @@ public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
 ```
 
 ## Recursive Removing
-The following methods are used for recursive removing:
+The following methods are used for recursive removing
 
 ### ILoot Extensions
+These can be called on any `ILoot` implementation, such as `NPCLoot`, `ItemLoot`, or `GlobalLoot`
 ```cs
 bool RemoveWhere<R>(LootPredicate<R> predicate, bool includeGlobalDrops = false, 
     int? nthChild = null, bool reattachChains = false, bool stopAtFirst = false)
@@ -344,6 +345,7 @@ This method will recursively dig through the `ILoot` and remove any rules of typ
 <br></br>
 
 ### IItemDropRule Extensions
+The following methods have been added to `IItemDropRule` implementations, such as `ItemDropWithConditionRule`, `DropBasedOnExpertMode`, `OneFromRulesRule`
 ```cs
 bool RemoveChildrenWhere<R>(LootPredicate<R> predicate, bool includeGlobalDrops = false, 
     int? nthChild = null, bool reattachChains = false, bool stopAtFirst = false)
@@ -357,7 +359,7 @@ The following extension methods are used for recursive finding:
 
 ### ILoot Extensions
 
-These can be called on any `ILoot`, such as `NPCLoot` or `ItemLoot`
+These can be called on any `ILoot` implementations, such as `NPCLoot`, `ItemLoot`, or `GlobalLoot`
 
 ```cs
 List<R> FindRulesWhere<R>(LootPredicate<R> predicate, bool includeGlobalDrops = false, int? nthChild = null)
@@ -386,7 +388,7 @@ Determines if this `ILoot` has a rule of type `R` that matches the `LootPredicat
 
 ### IItemDropRule Extensions
 
-These can be called on any `IItemDropRule`, such as `CommonDrop`, `OneFromOptionsDropRule`, `OneFromRulesRule`, etc
+The following methods have been added to `IItemDropRule` implementations, such as `CommonDrop`, `OneFromOptionsDropRule`, `SequentialRulesRule`
 
 ```cs
 List<R> FindChildrenWhere<R>(LootPredicate<R> predicate, bool includeGlobalDrops = false, 
