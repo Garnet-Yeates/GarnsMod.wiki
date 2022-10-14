@@ -333,7 +333,7 @@ public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
 ```
 
 ## Recursive Removing
-The following methods are used for recursive removing
+The following extension methods have been added to `ILoot` and `IItemDropRule` for recursive removing.
 
 ### ILoot Extensions
 These can be called on any `ILoot` implementation, such as `NPCLoot`, `ItemLoot`, or `GlobalLoot`
@@ -355,7 +355,7 @@ This method will recursively dig through the children of this `IItemDropRule` an
 
 ## Recursive Finding
 
-The following extension methods are used for recursive finding:
+The following extension methods have been added to `ILoot` and `IItemDropRule` for recursive finding.
 
 ### ILoot Extensions
 
