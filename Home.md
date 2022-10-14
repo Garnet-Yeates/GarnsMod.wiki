@@ -281,7 +281,7 @@ Much more readable, in my opinion.
 
 # How to use LootExtensions
 ## Loot Predicates
-A `LootPredicate<R>` is a generic delegate that is called on `IItemDropRule` instances in the context of the recursive find/removal methods. The parameter of a `LootPredicates<R>` will be an `IItemDropRule` of type `R`. `LootPredicates` are called on all rules of type `R` that the recursive find/remove methods touch. `Your LootPredicate<R> should return true on instances of `R` that match a supplied set of conditions. 
+A `LootPredicate<R>` is a generic delegate that is called on `IItemDropRule` instances in the context of the recursive find/removal methods. The parameter of a `LootPredicates<R>` will be an `IItemDropRule` of type `R`. `LootPredicates` are called on all rules of type `R` that the recursive find/remove methods touch. Your LootPredicate<R> should return true on instances of `R` that match a supplied set of conditions to look for a specific rule. If the rule within the loot tree is of type `R` and matches your predicate, it will be found/removed (depending on if you're removing or finding). 
 ```cs
 static bool FindSkull(CommonDrop cd)
 {
