@@ -266,14 +266,14 @@ public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
     // Remove BookOfSkulls from Skeletron
     if (npc.type == NPCID.SkeletronHead)
     {
-        npcLoot.RemoveWhere<CommonDrop>(bookofSkullsDrop => bookofSkullsDrop.itemId == ItemID.BookofSkulls);
+        npcLoot.RemoveWhere<CommonDrop>(cd => cd.itemId == ItemID.BookofSkulls);
     }
 
     // Remove Bone Sword from Skeleton.
     // We don't want to lose BoneSword drop, so we tell the algorithm to re-attach the chains
     if (npc.type == NPCID.Skeleton)
     {
-        npcLoot.RemoveWhere<CommonDrop>(boneSwordDrop => boneSwordDrop.itemId == ItemID.BoneSword, reattachChains: true);
+        npcLoot.RemoveWhere<CommonDrop>(cd=> cd.itemId == ItemID.BoneSword, reattachChains: true);
     }
 }
 ```
