@@ -31,7 +31,7 @@ private void RegisterBoss_Plantera()
     short type = 262;
     this.RegisterToNPC(type, ItemDropRule.BossBag(3328)); // Treasure Bag
     this.RegisterToNPC(type, ItemDropRule.MasterModeCommonDrop(4934)); // Plantera Trophy
-    this.RegisterToNPC(type, ItemDropRule.MasterModeDropOnAllPlayers(4806, this._masterModeDropRng)); // Plantera Pet
+    this.RegisterToNPC(type, ItemDropRule.MasterModeDropOnAllPlayers(4806, this._masterModeDropRng)); // Pet
     LeadingConditionRule notExpert = new LeadingConditionRule(new Conditions.NotExpert());
     this.RegisterToNPC(type, notExpert);
     LeadingConditionRule firstTimeKilling = new LeadingConditionRule(new Conditions.FirstTimeKillingPlantera());
