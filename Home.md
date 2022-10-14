@@ -299,10 +299,10 @@ public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
     findSkullDrop = cd => cd.itemId == ItemID.Skull;
 
     // Plug into a recursive method 
-    itemLoot.FindRuleWhere<CommonDrop>(findSkullDrop);
+    CommonDrop skullDrop = itemLoot.FindRuleWhere<CommonDrop>(findSkullDrop);
 
-    // Normally we use shorthand lambda expressions and we inline them in the recursive methods:
-    itemLoot.FindRuleWhere<CommonDrop>(cd => cd.itemId == ItemID.Skull);
+    // Normally we use shorthand lambda expressions in the recursive methods like this
+    skullDrop = itemLoot.FindRuleWhere<CommonDrop>(cd => cd.itemId == ItemID.Skull);
 }
 ```
 
